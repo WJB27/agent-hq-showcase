@@ -304,18 +304,22 @@ h3 { font-size: 1.7rem; margin: 0.2rem 0; letter-spacing: -0.02em; }
   color: var(--brass);
 }
 
-.missions { list-style: none; margin: 0; padding: 0; }
-.missions li {
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 5.5rem 1fr;
-  gap: 1rem;
-  padding: 1.05rem 0;
-  border-top: 1px solid var(--line);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
 }
+.projects li { background: var(--bg); padding: 1.15rem 1.2rem 1.3rem; }
 .mid { font-family: var(--mono); color: var(--brass); letter-spacing: 0.08em; }
-.missions h3 { font-size: 1.45rem; }
-.missions p { margin: 0.25rem 0 0; color: var(--muted); }
-.missions a { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.projects h3 { font-size: 1.45rem; margin: 0.4rem 0 0; }
+.projects p { margin: 0.35rem 0 0; color: var(--muted); }
+.projects a { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (min-width: 700px) { .projects { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1020px) { .projects { grid-template-columns: 1fr 1fr 1fr; } }
 
 .sim-flag, .viz-note {
   display: inline-block;
@@ -606,7 +610,6 @@ caption { text-align: left; color: var(--muted); padding: 0.4rem 0 0.7rem; }
   .flow-cols li { animation: downlamp 8s linear infinite; }
   .sim-card { position: relative; top: auto; width: auto; transform: none !important; margin-top: 0.8rem; }
   .sim-stage { margin-bottom: 0.4rem; }
-  .missions li { grid-template-columns: 1fr; gap: 0.2rem; }
   .outgrid { grid-template-columns: 1fr; }
 }
 @keyframes downlamp {
