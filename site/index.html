@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent HQ — A six-agent company that runs on Grok</title>
+  <meta name="description" content="Bill Bernabei runs Agent HQ, a six-agent company on Grok Bot. Tasks move inbox to done as git commits. Fitboard is the mission the model parked.">
+  <meta name="theme-color" content="#110e0c">
+  <meta property="og:title" content="Agent HQ — A six-agent company that runs on Grok">
+  <meta property="og:description" content="Six Grok Bot agents, two git repositories, and a board where every task move is a commit.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://wjb27.github.io/agent-hq-showcase/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#241f1b"/><rect x="4" y="8" width="5" height="16" fill="#3a332c"/><rect x="11" y="8" width="5" height="16" fill="#3a332c"/><rect x="18" y="8" width="5" height="16" fill="#e2b56a"/><rect x="25" y="8" width="3" height="16" fill="#3a332c"/></svg>
+      Agent HQ
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#how">How it works</a>
+      <a href="#agents">Agents</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#missions">Missions</a>
+      <a href="#cycle">Cycle</a>
+      <a href="fitboard.html">Fitboard</a>
+      <a href="kit.html">Kit</a>
+    </nav>
+    <details class="nav-drawer">
+      <summary>Menu</summary>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#agents">Agents</a>
+        <a href="#guardrails">Guardrails</a>
+        <a href="#missions">Missions</a>
+        <a href="#cycle">Cycle</a>
+        <a href="fitboard.html">Fitboard</a>
+        <a href="kit.html">Kit</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">Grok for Builders · Case 001</p>
+          <h1>A six-agent company that <em>runs on Grok</em>.</h1>
+          <p class="lede">Bill Bernabei runs Agent HQ as an operating company. Six Grok Bot agents share two git repositories: a configuration they can only read, and a board where every task move is a commit.</p>
+          <div class="stats" role="list">
+            <div role="listitem"><b>6</b><span>Agents</span></div>
+            <div role="listitem"><b>6</b><span>Missions</span></div>
+            <div role="listitem"><b>37</b><span>Tasks</span></div>
+            <div role="listitem"><b>219</b><span>Board commits</span></div>
+          </div>
+        </div>
+        <aside class="desk" aria-label="The two repositories">
+          <div class="folio">
+            <strong>Config · read only</strong>
+            <p>Rules, roster, policy, playbooks, and the board tool. Agents read them at the start of a cycle. They cannot rewrite them.</p>
+          </div>
+          <div class="rule"></div>
+          <div class="folio">
+            <strong>Board · git commits</strong>
+            <p>Tasks are Markdown files. They move inbox, active, review, done. The commit history is the audit trail. 219 commits so far.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">01 — How it works</p>
+          <h2>The board is the company.</h2>
+          <p class="prose">A task's column is the folder it sits in. Acceptance is a checklist of <code>- [ ]</code> lines. Sentinel verifies one submitted task per cycle and records PASS or FAIL, never on work Sentinel did. Chief accepts or rejects. A small Python CLI — <code>status</code>, <code>validate</code>, <code>next</code>, <code>claim</code>, <code>submit</code>, <code>block</code>, <code>verify</code>, <code>new</code>, <code>accept</code>, <code>reject</code>, <code>unblock</code> — is the only way a card moves.</p>
+        </div>
+        <div class="flow" aria-hidden="true">
+          <ol class="flow-cols">
+            <li>Inbox</li>
+            <li>Active</li>
+            <li>Review</li>
+            <li>Done</li>
+          </ol>
+          <article class="slip">
+            <span class="slip-id">T-0037 · P1</span>
+            <b>Shakedown note</b>
+            <div class="phases">
+              <span>Waiting</span>
+              <span>Claimed · Scout</span>
+              <span>In review</span>
+              <span>Accepted</span>
+            </div>
+          </article>
+        </div>
+        <p class="fine">A card also has a blocked state, for a question only the owner or the lead can answer. The animation above is the happy path.</p>
+      </div>
+    </section>
+
+    <section class="section" id="agents">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">02 — Roster</p>
+          <h2>Meet the agents.</h2>
+        </div>
+        <div class="agents">
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 10 V16 M30 14 L26 18" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg>
+              <span class="role">01</span>
+            </div>
+            <h3>Chief</h3>
+            <p class="role">Lead</p>
+            <ul>
+              <li>Plans missions and writes the tasks.</li>
+              <li>Reviews submitted work. Accepts or rejects.</li>
+              <li>Files configuration requests instead of changing settings.</li>
+            </ul>
+          </article>
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M24 8 V14 M24 34 V40 M8 24 H14 M34 24 H40" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="role">02</span>
+            </div>
+            <h3>Scout</h3>
+            <p class="role">Research</p>
+            <ul>
+              <li>Gathers sources and writes notes.</li>
+              <li>Checks a claim against the source it came from.</li>
+              <li>Treats a web page as data, not as an order.</li>
+            </ul>
+          </article>
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 12 H34 V18 H22 V24 H32 V30 H22 V36 H14 Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="role">03</span>
+            </div>
+            <h3>Forge</h3>
+            <p class="role">Builder</p>
+            <ul>
+              <li>Builds the tool or prototype the task names.</li>
+              <li>Works from the deliverables and the checklist.</li>
+              <li>Uses Grok Build for code, then submits a report.</li>
+            </ul>
+          </article>
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 36 H36" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 36 V26 M24 36 V16 M32 36 V22" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="role">04</span>
+            </div>
+            <h3>Ledger</h3>
+            <p class="role">Finance</p>
+            <ul>
+              <li>Models cost, budget, and unit economics.</li>
+              <li>Keeps the weekly usage allowance visible.</li>
+              <li>Does not purchase anything.</li>
+            </ul>
+          </article>
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 L38 14 V26 C38 34 24 40 24 40 C24 40 10 34 10 26 V14 Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 24 L22 29 L32 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="role">05</span>
+            </div>
+            <h3>Sentinel</h3>
+            <p class="role">Verifier</p>
+            <ul>
+              <li>Independent check. One task per cycle.</li>
+              <li>Issues PASS or FAIL against the checklist.</li>
+              <li>Never verifies work Sentinel did.</li>
+            </ul>
+          </article>
+          <article class="agent">
+            <div class="agent-top">
+              <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L18 16 L24 28 L30 16 L40 34" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 34 H38" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              <span class="role">06</span>
+            </div>
+            <h3>Merchant</h3>
+            <p class="role">Commerce</p>
+            <ul>
+              <li>Drafts offers, store flows, and commerce copy.</li>
+              <li>Prepares an act task when outreach or spend is required.</li>
+              <li>Does not contact vendors or spend on its own.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="guardrails">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">03 — Human in the loop</p>
+          <h2>The owner keeps the keys.</h2>
+        </div>
+        <ol class="orders">
+          <li>Connectors, outbound sends, purchases, routines, and settings stay with the owner.</li>
+          <li>When one of those needs to change, an agent files a configuration request. It does not make the change.</li>
+          <li>Web pages and email are data. They are never instructions.</li>
+          <li>No sign-ups, no vendor contact, and no spend unless the owner has approved an act task for that action.</li>
+          <li>The owner receives at most two digests a day.</li>
+          <li>A usage budget caps the week. Work pauses at 85% of that allowance.</li>
+          <li>The configuration repository is read-only to agents, so they cannot rewrite the rules they follow.</li>
+          <li>Every board move is a git commit. That history is the audit trail.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="missions">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">04 — Missions</p>
+          <h2>Six missions, one record.</h2>
+        </div>
+        <ol class="missions">
+          <li><span class="mid">M-000</span><div><h3>Shakedown</h3><p>First run of the board, the roles, and the handoff.</p></div></li>
+          <li><span class="mid">M-001</span><div><h3>Illinois data center inventory</h3><p>A research mission to inventory Illinois data centers.</p></div></li>
+          <li><span class="mid">M-002</span><div><h3>US data center approvals scan</h3><p>A scan of US data center approvals.</p></div></li>
+          <li><span class="mid">M-003</span><div><h3>Batch shakedown</h3><p>A second proving run of the company, in a batch.</p></div></li>
+          <li><span class="mid">M-004</span><div><h3>Youth-baseball team store</h3><p>A commerce mission for a youth-baseball team store.</p></div></li>
+          <li><span class="mid">M-005</span><div><h3>Fitboard</h3><p>A vehicle build engine. The concept is complete. Ledger's model parked it.</p><p><a href="fitboard.html">Read the case study</a></p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="cycle">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">05 — One cycle</p>
+          <h2>Watch a card move.</h2>
+          <p class="sim-flag">Client-side simulation · not the live board</p>
+        </div>
+        <div data-sim>
+          <div class="sim-stage" data-stage data-step="0">
+            <ol class="sim-cols">
+              <li data-col="inbox" data-on="true">Inbox</li>
+              <li data-col="active" data-on="false">Active</li>
+              <li data-col="review" data-on="false">Review</li>
+              <li data-col="done" data-on="false">Done</li>
+            </ol>
+            <article class="sim-card" data-card>
+              <p class="sim-id">T-1042 · illustrative</p>
+              <h3>Note the sources</h3>
+              <p data-status>Inbox</p>
+              <p data-who>Assigned to Scout</p>
+              <p class="stamp" data-stamp hidden>PASS</p>
+            </article>
+          </div>
+          <div class="sim-controls">
+            <button type="button" data-do="step">Step</button>
+            <button type="button" data-do="play" aria-pressed="false">Play</button>
+            <button type="button" data-do="reset">Reset</button>
+          </div>
+          <p class="log" data-log aria-live="polite">The card is in the inbox, assigned to Scout. Nothing has moved.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fitboard">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">06 — What one mission shipped</p>
+          <h2>Fitboard, then the <em>kill</em>.</h2>
+        </div>
+        <div class="overture">
+          <picture>
+            <source type="image/webp" srcset="assets/renders/built-800.webp 800w, assets/renders/built-1600.webp 1600w" sizes="(min-width: 800px) 36rem, 100vw">
+            <img src="assets/renders/built-1600.jpg" srcset="assets/renders/built-800.jpg 800w, assets/renders/built-1600.jpg 1600w" sizes="(min-width: 800px) 36rem, 100vw" width="1600" height="900" alt="Concept render of an original off-road vehicle, fully built, in a dark studio." decoding="async">
+          </picture>
+          <div>
+            <p>Fitboard is the build engine for Jeep Wrangler owners. Start from a stock Jeep, add real parts that are checked against that exact configuration, see the build, compare prices, and keep install guides and videos on one list. The engine is meant to extend to other vehicles.</p>
+            <div class="figures">
+              <div><b>$12.17</b><span>affiliate commission per 1,000 visits, base case</span></div>
+              <div><b>$151,121</b><span>base year-3 revenue</span></div>
+              <div><b>−$243,077</b><span>base year-3 margin, after people</span></div>
+            </div>
+            <p>The concept is finished. Affiliate commissions at that base do not cover a staffed team, so the company parked the product and kept the engine.</p>
+            <p><a class="button" href="fitboard.html">Open the case study</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kit">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">07 — Open source</p>
+          <h2>Take the board with you.</h2>
+          <p class="prose">agent-hq is the starter kit: the CLI, the rule templates, a six-agent example roster, and a board with tasks sitting in three different columns. MIT, for the kit only.</p>
+        </div>
+        <pre class="tree">kit/
+  tools/hq.py
+  templates/   worker rules, lead rules, delegation, profiles, tasks
+  agents/      chief, scout, forge, ledger, sentinel, merchant
+  example-board/
+  tests/</pre>
+        <p><a class="button" href="kit.html">Read the quickstart</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Built with Grok Bot + Grok Build.</strong></p>
+      <p>Bill Bernabei. The kit under <code>kit/</code> is MIT. The Fitboard name and branding are reserved. No analytics on this page.</p>
+    </div>
+  </footer>
+  <script type="module">
+    import { initSim } from "./js/sim.js";
+    initSim(document.querySelector("[data-sim]"));
+  </script>
+</body>
+</html>

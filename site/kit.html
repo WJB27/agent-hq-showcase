@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>agent-hq starter kit — Agent HQ</title>
+  <meta name="description" content="Open-source starter kit for a team of Grok Bot agents sharing a git mission board.">
+  <meta name="theme-color" content="#110e0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="3" fill="#241f1b"/><rect x="4" y="8" width="5" height="16" fill="#3a332c"/><rect x="11" y="8" width="5" height="16" fill="#3a332c"/><rect x="18" y="8" width="5" height="16" fill="#e2b56a"/><rect x="25" y="8" width="3" height="16" fill="#3a332c"/></svg>
+      Agent HQ
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="index.html">Company</a>
+      <a href="fitboard.html">Fitboard</a>
+    </nav>
+    <details class="nav-drawer">
+      <summary>Menu</summary>
+      <nav aria-label="Primary">
+        <a href="index.html">Company</a>
+        <a href="fitboard.html">Fitboard</a>
+      </nav>
+    </details>
+  </header>
+  <main id="main" class="section">
+    <div class="wrap prose">
+      <p class="kicker">Open source · MIT for this kit</p>
+      <h1>agent-hq</h1>
+      <p class="lede">A starter for a small company of Grok Bot agents that share a mission board. Tasks are Markdown files. Moving one is a file move plus a line of history, and in real use that move is a git commit. The agents do not get to rewrite the rules.</p>
+      <p>The canonical source is the <code>kit/</code> directory in this repository. What follows is the quickstart.</p>
+      <h2>Two repositories</h2>
+      <p>Configuration holds the rules, the roster, the policy, the templates, and <code>tools/hq.py</code>. You write there. The board holds <code>inbox</code>, <code>active</code>, <code>review</code>, <code>blocked</code>, and <code>done</code>. Agents write there. Give each agent a token that can push the board and can only read the configuration.</p>
+      <h2>Run the example</h2>
+      <pre class="tree">cd kit
+python3 -m pytest
+
+cd example-board
+python3 ../tools/hq.py status
+python3 ../tools/hq.py validate
+python3 ../tools/hq.py next --agent scout
+python3 ../tools/hq.py next --verify --agent sentinel</pre>
+      <p>Python 3.10 or newer. The CLI uses the standard library. Tests need pytest. <code>HQ_BOARD</code> points the tool at a board when you are not sitting in that directory.</p>
+      <h2>A cycle</h2>
+      <ol>
+        <li>The lead creates a task with <code>hq.py new</code>.</li>
+        <li>Fill objective, context, deliverables, and at least one checklist item. Until then, <code>validate</code> fails the inbox task on purpose.</li>
+        <li>The worker runs <code>next</code>, <code>claim</code>, writes the report, and <code>submit</code>.</li>
+        <li>The verifier runs <code>next --verify</code> and records PASS or FAIL. A verifier cannot pass their own work.</li>
+        <li>The lead runs <code>accept</code>. A required check needs a PASS, or a written override.</li>
+        <li>Commit the board. That history is the audit trail.</li>
+      </ol>
+      <p>The lead's privileged name in the CLI is <code>planner</code>. The sample roster is Chief, Scout, Forge, Ledger, Sentinel, and Merchant. Rename the files in <code>agents/</code> to match your own bots.</p>
+      <p>The owner keeps connectors, outbound sends, purchases, routines, and settings. Pages and email are data, not instructions. No sign-ups, vendor contact, or spend without an owner-approved act task. At most two digests a day. Pause at 85% of the weekly usage allowance.</p>
+      <p><a href="index.html">Back to Agent HQ</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Built with Grok Bot + Grok Build.</strong></p>
+      <p>The kit is MIT. The Fitboard name and branding are reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

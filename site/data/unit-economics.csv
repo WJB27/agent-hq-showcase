@@ -1,0 +1,20 @@
+input,value,unit,sourced_or_estimated
+click_rate,0.10,share of visits,estimated
+merchant_conversion_rate,0.017,share of clicks,sourced
+average_order_value,300.00,USD per referred order,estimated
+return_and_reversal_haircut,0.10,share of commission,estimated
+build_list_rate,0.08,share of visits,estimated
+visits_per_unique_per_year,4,visits per unique,estimated
+blended_commission_before_returns,0.026510000,share of AOV,computed
+net_effective_commission,0.02385900000,share of AOV,computed
+software_developer_median_wage,135980.00,USD per year,sourced
+benefits_and_overhead_load,1.30,multiplier,estimated
+loaded_fte_cost,176774.00,USD per year,computed
+orders_per_1000_visitors,1.70000,orders,computed
+affiliate_revenue_per_1000_visitors,12.17,USD,computed
+affiliate_revenue_per_referred_order,7.16,USD,computed
+build_lists_per_1000_visitors,80.00,lists,computed
+affiliate_revenue_per_build_list,0.15,USD,computed
+affiliate_revenue_per_converting_build_list,7.16,USD,computed
+break_even_visits_base_year1_cash_opex,710876,visits per year,computed
+break_even_visits_base_year1_cash_plus_1_fte,15238546,visits per year,computed

@@ -1,0 +1,10 @@
+[project]
+name = "agent-hq"
+version = "0.1.0"
+description = "Starter kit for a team of Grok Bot agents sharing a git mission board."
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
