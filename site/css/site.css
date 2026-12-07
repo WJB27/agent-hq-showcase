@@ -314,8 +314,7 @@ h3 { font-size: 1.7rem; margin: 0.2rem 0; letter-spacing: -0.02em; }
   border: 1px solid var(--line);
 }
 .projects li { background: var(--bg); padding: 1.15rem 1.2rem 1.3rem; }
-.mid { font-family: var(--mono); color: var(--brass); letter-spacing: 0.08em; }
-.projects h3 { font-size: 1.45rem; margin: 0.4rem 0 0; }
+.projects h3 { font-size: 1.45rem; margin: 0; }
 .projects p { margin: 0.35rem 0 0; color: var(--muted); }
 .projects a { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
 @media (min-width: 700px) { .projects { grid-template-columns: 1fr 1fr; } }

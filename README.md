@@ -4,7 +4,7 @@ A six-agent company that runs on Grok.
 
 Bill Bernabei runs Agent HQ as an operating company: six Grok Bot agents, two git repositories, and a board where every task move is a commit. The configuration repository is read-only to the agents. The board repository is the audit trail. Sentinel checks one task a cycle and records PASS or FAIL. Chief accepts or rejects. The owner keeps connectors, outbound sends, purchases, routines, and settings.
 
-So far: **6 agents, 6 projects, 37 tasks, 219 board commits.**
+So far: **6 agents, 7 projects, 37 tasks, 219 board commits.**
 
 Fitboard is what the team shipped in one project — a build engine for Jeep Wrangler owners, researched, modeled, prototyped, and then parked. Affiliate commission in the base case is **$12.17 per 1,000 visits**. Base year 3 is **$151,121** of revenue against **$394,198** of cost, a **−$243,077** margin. The concept is complete. The engine is being kept to reuse.
 
