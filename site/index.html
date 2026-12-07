@@ -258,8 +258,19 @@
         <div class="section-head">
           <p class="kicker">05 — One cycle</p>
           <h2>Watch a card move.</h2>
-          <p class="sim-flag">Client-side simulation · not the live board</p>
         </div>
+        <figure class="demo" data-demo>
+          <div class="demo-frame">
+            <img data-poster src="assets/demo/hq-run-poster.jpg" alt="" width="700" height="1200" loading="lazy" decoding="async">
+            <video hidden loop muted playsinline preload="none" aria-label="Real run of the starter kit CLI on the example board.">
+              <source data-src="assets/demo/hq-run.webm" type="video/webm">
+              <source data-src="assets/demo/hq-run.mp4" type="video/mp4">
+            </video>
+            <button type="button" class="demo-play" data-play>Play the recording</button>
+          </div>
+          <figcaption>Real run of the starter kit CLI on the example board.</figcaption>
+        </figure>
+        <p class="sim-flag">Illustration · not a recording</p>
         <div data-sim>
           <div class="sim-stage" data-stage data-step="0">
             <ol class="sim-cols">
@@ -327,6 +338,38 @@
         <p><a class="button" href="kit.html">Read the quickstart</a></p>
       </div>
     </section>
+
+    <section class="section" id="built">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">08 — Built with Grok</p>
+          <h2>Built with Grok.</h2>
+          <p>The six agents run on Grok Bot. Grok Build cloud agents built and published this site and the starter kit. The Fitboard vehicle renders were made with Grok Bot's image generation.</p>
+        </div>
+        <h3>Run it in two minutes.</h3>
+        <p class="prose">Status reads the shipped example board. The copy is where one card is claimed, submitted, and accepted, so the tests still see the original board.</p>
+        <pre class="tree quick">git clone https://github.com/WJB27/agent-hq-showcase.git
+cd agent-hq-showcase/kit
+HQ_BOARD=example-board python3 tools/hq.py status
+cp -a example-board sample-board
+HQ_BOARD=sample-board python3 tools/hq.py claim T-0001 --agent scout
+python3 - << 'PY'
+from pathlib import Path
+p = next(Path("sample-board/board/active").glob("T-0001-*.md"))
+text = p.read_text()
+text = text.replace(
+    "_Worker: replace this line with your report._",
+    "Three public sources, each with a title and a URL. No sign-up.",
+)
+p.write_text(text)
+PY
+HQ_BOARD=sample-board python3 tools/hq.py submit T-0001 --agent scout
+HQ_BOARD=sample-board python3 tools/hq.py accept T-0001
+rm -rf sample-board
+python3 -m pytest</pre>
+        <p><a class="button" href="kit.html">Same steps in the kit quickstart</a></p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap">
@@ -336,7 +379,9 @@
   </footer>
   <script type="module">
     import { initSim } from "./js/sim.js";
+    import { initDemo } from "./js/demo.js";
     initSim(document.querySelector("[data-sim]"));
+    initDemo(document.querySelector("[data-demo]"));
   </script>
 </body>
 </html>

@@ -37,15 +37,26 @@
       <h2>Two repositories</h2>
       <p>Configuration holds the rules, the roster, the policy, the templates, and <code>tools/hq.py</code>. You write there. The board holds <code>inbox</code>, <code>active</code>, <code>review</code>, <code>blocked</code>, and <code>done</code>. Agents write there. Give each agent a token that can push the board and can only read the configuration.</p>
       <h2>Run the example</h2>
-      <pre class="tree">cd kit
-python3 -m pytest
-
-cd example-board
-python3 ../tools/hq.py status
-python3 ../tools/hq.py validate
-python3 ../tools/hq.py next --agent scout
-python3 ../tools/hq.py next --verify --agent sentinel</pre>
-      <p>Python 3.10 or newer. The CLI uses the standard library. Tests need pytest. <code>HQ_BOARD</code> points the tool at a board when you are not sitting in that directory.</p>
+      <pre class="tree quick">git clone https://github.com/WJB27/agent-hq-showcase.git
+cd agent-hq-showcase/kit
+HQ_BOARD=example-board python3 tools/hq.py status
+cp -a example-board sample-board
+HQ_BOARD=sample-board python3 tools/hq.py claim T-0001 --agent scout
+python3 - << 'PY'
+from pathlib import Path
+p = next(Path("sample-board/board/active").glob("T-0001-*.md"))
+text = p.read_text()
+text = text.replace(
+    "_Worker: replace this line with your report._",
+    "Three public sources, each with a title and a URL. No sign-up.",
+)
+p.write_text(text)
+PY
+HQ_BOARD=sample-board python3 tools/hq.py submit T-0001 --agent scout
+HQ_BOARD=sample-board python3 tools/hq.py accept T-0001
+rm -rf sample-board
+python3 -m pytest</pre>
+      <p>Python 3.10 or newer. The CLI uses the standard library. Tests need pytest. <code>status</code> reads the shipped example board. The copy is claimed, submitted, and accepted, then removed, so the tests still see the original files.</p>
       <h2>A cycle</h2>
       <ol>
         <li>The lead creates a task with <code>hq.py new</code>.</li>

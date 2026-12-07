@@ -349,6 +349,38 @@ h3 { font-size: 1.7rem; margin: 0.2rem 0; letter-spacing: -0.02em; }
   }
 }
 
+.demo { margin: 0.2rem 0 1.6rem; }
+.demo-frame {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  aspect-ratio: 700 / 1200;
+  max-width: 26rem;
+  overflow: hidden;
+}
+.demo-frame img,
+.demo-frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--bg);
+}
+.demo-play {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  padding: 0.7rem 1rem;
+}
+.demo figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
 .sim-flag, .viz-note {
   display: inline-block;
   border: 1px solid var(--line-strong);
@@ -622,6 +654,7 @@ caption { text-align: left; color: var(--muted); padding: 0.4rem 0 0.7rem; }
   overflow-x: auto;
   line-height: 1.45;
 }
+pre.quick { white-space: pre-wrap; overflow-wrap: break-word; }
 .fine { color: var(--muted); font-size: 0.92rem; }
 .site-footer {
   border-top: 1px solid var(--line);

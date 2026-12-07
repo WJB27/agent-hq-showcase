@@ -38,21 +38,28 @@ The lead is not a special file. In the CLI the lead's privileged name is `planne
 Python 3.10 or newer. No packages required to run the CLI. Tests need pytest.
 
 ```bash
-cd kit
+git clone https://github.com/WJB27/agent-hq-showcase.git
+cd agent-hq-showcase/kit
+HQ_BOARD=example-board python3 tools/hq.py status
+cp -a example-board sample-board
+HQ_BOARD=sample-board python3 tools/hq.py claim T-0001 --agent scout
+python3 - << 'PY'
+from pathlib import Path
+p = next(Path("sample-board/board/active").glob("T-0001-*.md"))
+text = p.read_text()
+text = text.replace(
+    "_Worker: replace this line with your report._",
+    "Three public sources, each with a title and a URL. No sign-up.",
+)
+p.write_text(text)
+PY
+HQ_BOARD=sample-board python3 tools/hq.py submit T-0001 --agent scout
+HQ_BOARD=sample-board python3 tools/hq.py accept T-0001
+rm -rf sample-board
 python3 -m pytest
-
-cd example-board
-python3 ../tools/hq.py status
-python3 ../tools/hq.py validate
-python3 ../tools/hq.py next --agent scout
-python3 ../tools/hq.py next --verify --agent sentinel
 ```
 
-`HQ_BOARD` overrides the working directory when you want to point the tool at a board from somewhere else:
-
-```bash
-HQ_BOARD=./example-board python3 tools/hq.py status
-```
+`status` reads the shipped example board. Claim, submit, and accept run on a copy, so the tests still see the original files. Submit needs the report placeholder replaced; the short script does it. `HQ_BOARD` points the tool at a board when you are not sitting in that directory.
 
 ## A cycle
 
